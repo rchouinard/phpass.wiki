@@ -1,0 +1,3 @@
+The goal of this project is to make it easy to manage stored passwords in a secure manner using PHP. This library supports a variety of well-known password hashing methods which can be used in your applications.
+
+There are currently two main branches: the current stable 2.x master branch, and the experimental 3.x branch. The master branch is recommended for use in production, while the 3.x branch is suitable for testing and development.
