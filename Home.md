@@ -14,4 +14,4 @@ if ($crypt->checkPassword($password, $hash)) {
 
 ## Introduction
 
-* [Installation](wiki/Installation) - Prerequisites and installation instructions.
+* [[Installation]] - Prerequisites and installation instructions.
