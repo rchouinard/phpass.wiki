@@ -1,3 +1,13 @@
-The goal of this project is to make it easy to manage stored passwords in a secure manner using PHP. This library supports a variety of well-known password hashing methods which can be used in your applications.
+PHPassLib is a password hashing library designed for PHP 5.3+. The goal of this project is to make it easier, and hopefully then more likely, for developers to work with secure password storage methods. The library is designed to work easily with a variety of password hashing modules, including methods to migrate between hash functions and configurations.
 
-There are currently two main branches: the current stable 2.x master branch, and the experimental 3.x branch. The master branch is recommended for use in production, while the 3.x branch is suitable for testing and development.
+An example quick-start using the default BCrypt module can be seen below:
+```php
+<?php
+use Phpass\Hash;
+
+$crypt = new Hash;
+$hash = $crypt->hashPassword($password);
+if ($crypt->checkPassword($password, $hash)) {
+    // The user is authenticated
+}
+```
