@@ -11,3 +11,7 @@ if ($crypt->checkPassword($password, $hash)) {
     // The user is authenticated
 }
 ```
+
+## Introduction
+
+* [Installation](Installation) - Prerequisites and installation instructions.
