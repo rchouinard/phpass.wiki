@@ -23,3 +23,12 @@ The library is available in the default [Packagist](http://packagist.org/) repos
 ```bash
 php composer.phar install
 ```
+
+### PEAR
+
+Installation via PEAR is a simple matter of adding the [PEAR channel](http://rchouinard.github.com/pear/) and installing the `rych/PHPass` package.
+
+```bash
+pear channel-discover rchouinard.github.com/pear
+pear install rych/PHPass
+```
