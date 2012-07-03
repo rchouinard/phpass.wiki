@@ -38,16 +38,15 @@ $module = new Phpass\Hash\Adapter\Sha512Crypt(array (
 // Use the configured module in the hash manager
 $phpass = new Phpass\Hash($module);
 
-// Alternatively, pass the module in along with other manager
-// options. In this case, the hash manager will run password
-// strings through HMAC(SHA-256, GXu[D3OZes;jr6SH, password)
-// before passing them to the adapter.
+// Alternatively, pass the module in along with other manager options. In this
+// case, the hash manager will run password strings through
+// HMAC(hmacAlgo, hmacKey, password) before passing them to the adapter.
 $phpass = new Phpass\Hash(array (
     'adapter' => $module,
     'hmacAlgo' => 'sha256',
     'hmacKey' => 'GXu[D3OZes;jr6SH',
 ));
-``` 
+```
 
 ## Hash Modules
 
