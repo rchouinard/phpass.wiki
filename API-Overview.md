@@ -2,6 +2,53 @@
 
 The library is laid out according to the [PSR-0 standard](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-0.md), which makes the library structure pretty easy to follow. the use of PHP namespaces matches the directory structure as well,  so that `Phpass\Hash\Adapter\Bcrypt` can be found in _<library_path>/Phpass/Hash/Adapter/Bcrypt.php_.
 
+# Password Hashing
+
+## Hash Manager
+
+The `Phpass\Hash` class is designed to provide a wrapper around the various hash modules in order to provide a simple API for creating and verifying password hashes.
+
+```php
+<?php
+
+// Use the SHA-512 crypt module 
+$phpass = new Phpass\Hash(new Phpass\Hash\Adapter\Sha512Crypt);
+
+// Create a hash from a password string
+$hash = $phpass->hashPassword($password);
+
+// Check if a user's password matches
+if ($phpass->checkPassword($password, $hash)) {
+    // User can be authenticated
+}
+```
+
+### Configuring the Hash Manager
+
+The hash manager can be configured with any of the hashing modules simply by passing in a configured module. This can be done by passing the module into `Phpass\Hash::__construct()`, using `Phpass\Hash::setAdapter()`, or using the _adapter_ option key.
+
+```php
+<?php
+
+// Configure SHA-512 crypt adapter to use a custom iteration count
+$module = new Phpass\Hash\Adapter\Sha512Crypt(array (
+    'iterationcount' => 20000,
+));
+
+// Use the configured module in the hash manager
+$phpass = new Phpass\Hash($module);
+
+// Alternatively, pass the module in along with other manager
+// options. In this case, the hash manager will run password
+// strings through HMAC(SHA-256, GXu[D3OZes;jr6SH, password)
+// before passing them to the adapter.
+$phpass = new Phpass\Hash(array (
+    'adapter' => $module,
+    'hmacAlgo' => 'sha256',
+    'hmacKey' => 'GXu[D3OZes;jr6SH',
+));
+``` 
+
 ## Hash Modules
 
 The library provides a number of hashing modules, all of which implement the `Phpass\Hash\Adapter` interface. This interface exposes five public methods:
@@ -20,7 +67,7 @@ interface Adapter
 }
 ```
 
-### crypt(string $password, string $salt = null)
+### string crypt(string $password, string $salt = null)
 
 Returns either the hashed value of the input password, or a standard crypt() error string, _*0_ or _*1_. In case of error, the returned string is guaranteed to be different than the passed in config or hash string.
 
