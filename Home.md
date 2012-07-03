@@ -15,3 +15,5 @@ if ($crypt->checkPassword($password, $hash)) {
 ## Introduction
 
 * [[Installation]] - Prerequisites and installation instructions.
+* [[API Overview]] - Information on the library's API.
+* [[Supported Hashes]] - A list of the hashing modules available.
