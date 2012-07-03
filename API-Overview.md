@@ -32,7 +32,7 @@ The hash manager can be configured with any of the hashing modules simply by pas
 
 // Configure SHA-512 crypt adapter to use a custom iteration count
 $module = new Phpass\Hash\Adapter\Sha512Crypt(array (
-    'iterationcount' => 20000,
+    'iterationCount' => 20000,
 ));
 
 // Use the configured module in the hash manager
