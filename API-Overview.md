@@ -73,3 +73,30 @@ $salt = $adapter->genSalt();
 // hash $2y$12$ttpK4D.X5Xi/RlLkJicOOe1k4eL08OdHTzbbtCMBLalvTeb.VHknS
 $hash = $adapter->crypt('password', $salt);
 ```
+
+### verify($input)
+
+Returns true if the input value is a valid salt/config or hash string for the module, false otherwise.
+
+<dl>
+  <dt>$input</dt>
+    <dd>Hash or config string to verify.</dd>
+</dl>
+
+### verifyHash($input)
+
+Returns true if the input value is a hash string for the module, false otherwise.
+
+<dl>
+  <dt>$input</dt>
+    <dd>Hash string to verify.</dd>
+</dl>
+
+### verifySalt($input)
+
+Returns true if the input value is a valid salt/config string for the module, false otherwise.
+
+<dl>
+  <dt>$input</dt>
+    <dd>Config string to verify.</dd>
+</dl>
