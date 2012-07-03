@@ -20,14 +20,14 @@ interface Adapter
 }
 ```
 
-### crypt($password, $salt = null)
+### crypt(string $password, string $salt = null)
 
 Returns either the hashed value of the input password, or a standard crypt() error string, _*0_ or _*1_. In case of error, the returned string is guaranteed to be different than the passed in config or hash string.
 
 <dl>
-  <dt>$password</dt>
+  <dt>string $password</dt>
     <dd>The string to be hashed.</dd>
-  <dt>$salt</dt>
+  <dt>string $salt</dt>
     <dd>Optional config string or stored hash value. If none is provided, a new hash will be generated using the module's default settings.</dd>
 </dl>
 
@@ -49,12 +49,12 @@ $hash = $adapter->crypt($password, $brokenConfig);
 $hash = $adapter->crypt($password, '*0');
 ```
 
-### genSalt($input = null)
+### string genSalt(string $input = null)
 
 Returns a valid configuration string for the module, optionally using `$input` as a source of random bytes. It's recommended to leave `$input` as `null` and let the library generate this data.
 
 <dl>
-  <dt>$input</dt>
+  <dt>string $input</dt>
     <dd>Optional string to use as a source of random data when generating the salt string.</dd>
 </dl>
 
@@ -74,29 +74,29 @@ $salt = $adapter->genSalt();
 $hash = $adapter->crypt('password', $salt);
 ```
 
-### verify($input)
+### boolean verify(string $input)
 
 Returns true if the input value is a valid salt/config or hash string for the module, false otherwise.
 
 <dl>
-  <dt>$input</dt>
+  <dt>string $input</dt>
     <dd>Hash or config string to verify.</dd>
 </dl>
 
-### verifyHash($input)
+### boolean verifyHash(string $input)
 
 Returns true if the input value is a hash string for the module, false otherwise.
 
 <dl>
-  <dt>$input</dt>
+  <dt>string $input</dt>
     <dd>Hash string to verify.</dd>
 </dl>
 
-### verifySalt($input)
+### boolean verifySalt(string $input)
 
 Returns true if the input value is a valid salt/config string for the module, false otherwise.
 
 <dl>
-  <dt>$input</dt>
+  <dt>string $input</dt>
     <dd>Config string to verify.</dd>
 </dl>
